@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aide — composition des planches A4</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#1f2933; --muted:#6b7280; --line:#dde3e8;
+    --accent:#2f7d4f; --accent2:#1d5c39; --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  header{background:var(--accent);color:#fff;padding:14px 16px}
+  header h1{margin:0;font-size:1.15rem;font-weight:600}
+  header p{margin:4px 0 0;font-size:.82rem;opacity:.9}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  h2{margin:0 0 8px;font-size:1rem;color:var(--accent2)}
+  h3{margin:14px 0 4px;font-size:.92rem}
+  p,li{font-size:.92rem}
+  ul,ol{margin:6px 0 6px 18px;padding:0}
+  li{margin:3px 0}
+  code{background:#eef2f5;border-radius:4px;padding:1px 5px;font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:.85em}
+  .touche{display:inline-block;background:#eef2f5;border:1px solid var(--line);border-radius:6px;
+          padding:0 7px;font-weight:600;font-size:.85rem;line-height:1.6}
+  .astuce{background:#fff8e6;border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+  .astuce p{margin:2px 0}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.88rem}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.02em}
+  footer{max-width:760px;margin:0 auto 28px;padding:0 16px;color:var(--muted);font-size:.8rem}
+  a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mode d'emploi — composer une planche A4 de fiches</h1>
+  <p>Document V0 Nov 26 — à l'usage interne du collectif</p>
+</header>
+
+<main>
+
+<section>
+  <h2>En deux mots</h2>
+  <p>Le site réunit une bibliothèque de fiches (documents d'une page, au format <code>.drawio</code>) et un
+  assemblage en <strong>planches A4</strong> : huit fiches par page, en deux pages recto/verso pour seize
+  fiches au total. On choisit les fiches, on les place, on imprime ou on exporte en PDF.</p>
+  <p>Les fiches ne se modifient pas depuis le site : on peut les <em>télécharger</em>, les retoucher dans
+  l'éditeur draw.io, puis nous renvoyer la version corrigée pour qu'elle rejoigne la bibliothèque.</p>
+</section>
+
+<section>
+  <h2>1. Choisir une fiche</h2>
+  <p>La partie haute de la page, <strong>« Fiches disponibles »</strong>, présente toutes les fiches en
+  vignettes, classées par ordre alphabétique.</p>
+  <ul>
+    <li>un clic sur une vignette ouvre la fenêtre <strong>« 1 fiche »</strong> : elle l'affiche en grand ;</li>
+    <li>en bas de cette fenêtre, deux flèches <span class="touche">◀</span> <span class="touche">▶</span>
+        et une <strong>liste déroulante</strong> permettent de parcourir la bibliothèque sans la refermer ;</li>
+    <li>le bouton <strong>➕ Ajouter à la planche</strong> place la fiche dans la première case libre.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>2. Composer la planche</h2>
+  <p>La partie basse contient les deux pages A4, découpées en huit emplacements chacune
+  (<strong>Page 1 — recto</strong>, <strong>Page 2 — verso</strong>).</p>
+  <table>
+    <tr><th>Bouton</th><th>Effet</th></tr>
+    <tr><td><span class="touche">✕</span></td><td>retire la fiche de la case</td></tr>
+    <tr><td><span class="touche">↻</span></td><td>retourne la fiche de 180° (utile si le texte est à l'envers)</td></tr>
+    <tr><td><span class="touche">➕</span></td><td>désigne cette case comme destination de la prochaine fiche ajoutée</td></tr>
+  </table>
+  <h3>Format et marges</h3>
+  <ul>
+    <li><strong>Format : 8/page</strong> — le bouton bascule entre 8 fiches par page et 4 fiches par page
+        (plus grandes, plus lisibles) ;</li>
+    <li><strong>Marge</strong> — ajuste l'espace autour de chaque fiche, à l'écran comme à l'impression ;</li>
+    <li><strong>Vider la planche</strong> — remet toutes les cases à zéro ;</li>
+    <li><strong>Lien de la sélection</strong> — produit une adresse qui réouvre la même composition, pratique
+        pour transmettre un assemblage à quelqu'un d'autre.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. Imprimer ou exporter en PDF</h2>
+  <p>Le bouton <strong>🖨️ Imprimer / PDF (recto-verso)</strong> ouvre la boîte d'impression du navigateur.
+  Trois réglages comptent :</p>
+  <ul>
+    <li><strong>Format A4, orientation paysage</strong> — c'est déjà imposé par la page ;</li>
+    <li><strong>Graphiques d'arrière-plan : activé</strong> — sans cette case, les fonds colorés disparaissent
+        et les textes clairs deviennent illisibles ;</li>
+    <li><strong>Recto-verso : « retourner sur le bord court »</strong> — c'est le choix qui évite d'avoir le
+        verso à l'envers ; c'est aussi le nom du fichier si vous imprimez en PDF.</li>
+  </ul>
+  <div class="astuce">
+    <p><strong>Imprimante noir et blanc ?</strong> Le bouton <span class="touche">N&amp;B</span> affiche la
+    planche en niveaux de gris, donc exactement ce que donnera la sortie papier. Si des textes blancs
+    disparaissent sur fond pâle, c'est la fiche elle-même qu'il faut retoucher, pas l'impression.</p>
+  </div>
+</section>
+
+<section>
+  <h2>4. Télécharger ou retoucher une fiche</h2>
+  <p>Dans la fenêtre <strong>« 1 fiche »</strong>, deux icônes accompagnent l'aperçu :</p>
+  <table>
+    <tr><th>Icône</th><th>Usage</th></tr>
+    <tr><td><span class="touche">⬇</span></td><td>télécharge le fichier <code>.drawio</code> tel quel</td></tr>
+    <tr><td><span class="touche">✎</span></td><td>ouvre la fiche dans l'éditeur <strong>draw.io</strong>, dans un nouvel onglet</td></tr>
+  </table>
+  <p>L'éditeur ressemble aux outils bureautiques : on y change les textes, les couleurs, la taille et la
+  disposition. Pour finir, utilisez <em>Fichier → Enregistrer sous</em> (ou <em>Exporter</em>) : vous
+  obtenez un fichier <code>.drawio</code> sur votre ordinateur.</p>
+  <div class="astuce">
+    <p><strong>L'éditeur ne peut pas écrire sur le site.</strong> Une fiche modifiée reste chez vous :
+    envoyez-nous le fichier <code>.drawio</code> (par mail ou dans le dossier partagé du drive), nous le
+    publions et il apparaît dans la bibliothèque à la mise à jour suivante.</p>
+  </div>
+</section>
+
+<section>
+  <h2>5. Proposer une nouvelle fiche</h2>
+  <p>Tous les formats courants sont acceptés : <code>.odt</code>, <code>.odg</code>, <code>.png</code>,
+  <code>.svg</code>, <code>.drawio</code>, <code>.pdf</code>. Envoyez le fichier par mail ou déposez-le dans
+  le dossier du drive ; nous le convertissons si besoin et l'ajoutons à la bibliothèque.</p>
+</section>
+
+<section>
+  <h2>6. Si quelque chose ne va pas</h2>
+  <ul>
+    <li><strong>Une fiche semble être une ancienne version</strong> — cliquez sur
+        <span class="touche">↻ Actualiser</span> : la page relit les fiches en contournant le cache du
+        navigateur, en conservant votre sélection ;</li>
+    <li><strong>Une fiche ne s'affiche pas et la fenêtre dit « fichier introuvable »</strong> — la fiche a
+        sans doute été renommée : <span class="touche">↻ Actualiser</span> recharge la liste ;</li>
+    <li><strong>La planche passe sur deux pages au lieu d'une</strong> — vérifiez que l'échelle
+        d'impression est à 100 % et que le format est bien A4 paysage ;</li>
+    <li><strong>Le bouton d'impression ne fait rien</strong> — certains navigateurs de téléphone bloquent
+        l'impression : faites-le depuis un ordinateur.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>À propos</h2>
+  <p>Document <strong>V0 Nov 26 — ne pas diffuser</strong>.<br>
+  Collectif contre les idées d'extrême droite dans le bassin nazairien.</p>
+  <p>Un PDF de démonstration de deux pages est déjà préparé dans le drive du collectif (Proton).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Retour à l'outil : <a href="index.html">composition des planches A4</a>.</p>
+</footer>
+</body>
+</html>
