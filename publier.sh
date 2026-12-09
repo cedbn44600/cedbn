@@ -30,8 +30,8 @@ if ! git push -q origin HEAD 2>/tmp/push_err.$$; then
   sed 's/^/  /' /tmp/push_err.$$ >&2
   rm -f /tmp/push_err.$$
   echo "" >&2
-  echo "Si le message parle de clé ou d'authentification : la clé SSH n'est pas installée" >&2
-  echo "sur cette machine (~/.ssh/config + ~/.ssh/id_ed25519_bernard44600)." >&2
+  echo "Si le message parle de clé ou d'authentification : la clé SSH de ce dépôt" >&2
+  echo "n'est pas installée sur cette machine (voir l'alias de ~/.ssh/config)." >&2
   echo "Relancer ensuite simplement ./publier.sh : le commit sera poussé." >&2
   exit 1
 fi
