@@ -15,6 +15,11 @@
   header{background:var(--accent);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   header h1{margin:0;font-size:1.05rem;font-weight:700;flex:1 1 200px}
   header .actus{display:flex;gap:6px;flex-wrap:wrap}
+  header .mention{display:block;font-size:.68rem;font-weight:400;opacity:.85;margin-top:2px}
+  header a.info{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+                border-radius:50%;text-decoration:none;font-weight:700;flex:none;
+                background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff}
+  header a.info:hover{background:rgba(255,255,255,.32);color:#fff}
   header button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;
     padding:6px 10px;border-radius:6px;font-size:.85rem;cursor:pointer}
   header button:hover{background:rgba(255,255,255,.32)}
@@ -131,12 +136,6 @@
 
   header button.info{width:26px;height:26px;padding:0;border-radius:50%;font-weight:700;
     font-size:.95rem;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-  #info-bulle{position:fixed;z-index:60;top:52px;right:14px;max-width:min(420px,92vw);
-    background:#fff;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--warn);
-    border-radius:8px;padding:10px 14px;box-shadow:0 6px 22px rgba(0,0,0,.18);font-size:.85rem;line-height:1.4}
-  #info-bulle p{margin:0 0 6px}
-  #info-bulle p:last-child{margin-bottom:0;color:#475569}
-  #info-bulle .titre{font-weight:600;color:#7c2d12}
 
   #notif{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#1f2933;color:#fff;
     padding:8px 14px;border-radius:6px;font-size:.82rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:90;max-width:92vw;text-align:center}
@@ -151,7 +150,7 @@
     html,body{margin:0;padding:0;background:#fff;overflow:visible}
     #page1, #page2, #page1 svg, #page2 svg, #page1 svg *, #page2 svg *{
       -webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
-    header, main > *:not(.apercu), #modale, #notif, #info-bulle{display:none !important}
+    header, main > *:not(.apercu), #modale, #notif{display:none !important}
     main{padding:0;margin:0;max-width:none}
     .apercu{padding:0;border:none;background:#fff;overflow:visible;height:auto !important}
     .apercu .cadre{transform:none !important;width:auto !important;height:auto !important}
@@ -178,8 +177,9 @@
 <body>
 
 <header>
-  <h1>🗂️ Fiches — composition A4 recto/verso</h1>
-  <button id="btn-info" class="info" title="À propos de ce document" aria-label="Informations">?</button>
+  <h1>🗂️ Fiches — composition A4 recto/verso
+    <span class="mention">Document V0 Nov 26 — <strong>ne pas diffuser</strong> · Collectif contre les idées d'extrême droite dans le bassin nazairien</span></h1>
+  <a id="btn-aide" class="info" href="aide.html" title="Mode d'emploi (page d'aide)" aria-label="Aide">?</a>
   <div class="actus">
     <button id="btn-actualiser" title="Forcer le rechargement des fiches (contourne le cache)">↻ Actualiser</button>
     <button id="btn-format">Format: 8/page</button>
@@ -220,11 +220,6 @@
     <button id="mod-next" title="Fiche suivante (flèche droite)">▶</button>
   </div>
 </div></div>
-
-<div id="info-bulle" hidden>
-  <p class="titre">document V0 Nov26 — <strong>ne pas diffuser</strong></p>
-  <p>Collectif contre les idées d'extrême droite dans le bassin nazairien</p>
-</div>
 
 <div id="notif"></div>
 
@@ -671,12 +666,7 @@
   // ─────────── boutons ───────────
   $('#modale-fermer').onclick = fermerModale;
   $('#modale').addEventListener('click', (e) => { if (e.target.id === 'modale') fermerModale(); });
-  const bulle = $('#info-bulle');
-  $('#btn-info').onclick = (e) => { e.stopPropagation(); bulle.hidden = !bulle.hidden; };
-  document.addEventListener('click', (e) => {
-    if (!bulle.hidden && !bulle.contains(e.target) && e.target.id !== 'btn-info') bulle.hidden = true;
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') bulle.hidden = true; });
+
 
   $('#mod-prev').onclick = () => allerFiche(-1);
   $('#mod-next').onclick = () => allerFiche(1);

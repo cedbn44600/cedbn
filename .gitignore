@@ -8,5 +8,3 @@ drawio/.$*
 *.bkp
 *.dtmp
 
-# note interne (principe de l'outil, drive Proton) : ne pas publier
-todo_fichier aide.html.md
