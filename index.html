@@ -122,6 +122,11 @@
   #modale .tete button{border:none;background:#eef2f5;border-radius:6px;padding:4px 9px;cursor:pointer}
 
   #modale .corps{display:flex;flex:1;overflow:hidden;padding:0}
+  #modale .actions-fiche{display:flex;gap:6px;padding:6px 10px;border-top:1px solid var(--line);background:#fbfcfd}
+  #modale .actions-fiche a{flex:1;text-align:center;border:1px solid var(--line);background:#fff;border-radius:6px;
+                           padding:6px 8px;font-size:.78rem;text-decoration:none;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #modale .actions-fiche a:hover{background:#eef2f5}
+  #modale .actions-fiche a[aria-disabled="true"]{opacity:.45;pointer-events:none}
   #modale .pied-modale{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:#fbfcfd}
   #modale .pied-modale button{border:1px solid var(--line);background:#fff;border-radius:6px;width:34px;height:32px;
     cursor:pointer;font-size:.9rem;line-height:1;flex:none}
@@ -194,8 +199,9 @@
 <main>
   <h2>Fiches disponibles <span id="compte"></span></h2>
   <div id="fiches"><p style="color:#6b7280">Chargement de la liste…</p></div>
-  <p class="legende"><b>⬇</b> télécharge le fichier <code>.drawio</code> · <b>✎</b> l'ouvre dans l'éditeur
-     diagrams.net · <b>+</b> l'ajoute à la planche</p>
+  <p class="legende">Sur une fiche : <b>+</b> l'ajoute à la planche · dans la fenêtre d'aperçu,
+     <b>✎ Éditer</b> l'ouvre dans l'éditeur draw.io, <b>⬇ .drawio</b> télécharge le fichier source,
+     <b>⬇ PNG</b> télécharge l'image</p>
 
   <h2 id="titre-planche">Planches A4 — 2 pages (recto / verso)</h2>
   <div class="apercu">
@@ -213,6 +219,11 @@
     <button id="modale-fermer">Fermer</button></div>
   <div class="corps">
     <div class="grand" id="modale-apercu"></div>
+  </div>
+  <div class="actions-fiche">
+    <a id="mod-edit" target="_blank" rel="noopener" title="Ouvrir la fiche dans l'éditeur draw.io">✎ Éditer</a>
+    <a id="mod-drawio" download title="Télécharger le fichier .drawio">⬇ .drawio</a>
+    <a id="mod-png" download title="Télécharger l'image PNG">⬇ PNG</a>
   </div>
   <div class="pied-modale">
     <button id="mod-prev" title="Fiche précédente (flèche gauche)">◀</button>
@@ -609,6 +620,27 @@
       svg.style.width='auto'; svg.style.height='auto';
       grand.innerHTML = '';
       grand.appendChild(svg);
+
+      // les trois actions de la fiche : éditeur, fichier source, image
+      const urlFiche = new URL(`drawio/${encodeURIComponent(slug)}.drawio`, location.href).href;
+      const urlPng = new URL(`png/${encodeURIComponent(slug)}.png`, location.href).href;
+      const aEdit = $('#mod-edit'), aSrc = $('#mod-drawio'), aPng = $('#mod-png');
+      if (aEdit) {
+        aEdit.href = 'https://app.diagrams.net/?url=' + encodeURIComponent(urlFiche) +
+                     '&title=' + encodeURIComponent(slug + '.drawio') + '&nav=1&lang=fr';
+        aEdit.removeAttribute('aria-disabled');
+      }
+      if (aSrc) { aSrc.href = urlFiche; aSrc.download = slug + '.drawio'; }
+      if (aPng) {
+        aPng.href = urlPng; aPng.download = slug + '.png';
+        // le PNG n'existe que si convertir_png.py a tourné : on le vérifie sans bloquer l'affichage
+        aPng.setAttribute('aria-disabled', 'true');
+        aPng.title = 'vérification…';
+        fetch(urlPng, {method: 'HEAD'}).then(r => {
+          if (r.ok) { aPng.removeAttribute('aria-disabled'); aPng.title = 'Télécharger l\'image PNG'; }
+          else { aPng.title = 'PNG pas encore généré (lancer convertir_png.py)'; }
+        }).catch(() => { aPng.title = 'PNG pas encore généré'; });
+      }
 
       const b = document.createElement('button');
       b.className = 'ajout-focus';
