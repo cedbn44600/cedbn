@@ -1,6 +1,6 @@
-<mxfile host="Electron">
+<mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="J5p6Mt3v1SuXNy9PViS8">
-    <mxGraphModel dx="1094" dy="842" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
+    <mxGraphModel dx="1119" dy="843" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -10,7 +10,7 @@
         <mxCell id="-oPs62725rQyMZqKjYLc-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=17;align=left;fillColor=#FFFF00;fontColor=#333333;strokeColor=#666666;spacingLeft=2;" value="Interdire les dépassements d&#39;honoraires pour les consultations de santé sexuelle" vertex="1">
           <mxGeometry height="60" width="310" x="10" y="163" as="geometry" />
         </mxCell>
-        <mxCell id="-oPs62725rQyMZqKjYLc-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=17;align=left;spacingLeft=2;" value="&lt;font&gt;Contre les moyens de l&#39;IVG &lt;br&gt;(réduction du budget planning familial)&lt;br&gt;Carpentras (juin 2026)&amp;nbsp;&lt;/font&gt;" vertex="1">
+        <mxCell id="-oPs62725rQyMZqKjYLc-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=17;align=left;spacingLeft=2;" value="&lt;font&gt;Donner les moyens de l&#39;IVG &lt;br&gt;(budget planning familial&lt;br&gt;Carpentras juin 2026)&amp;nbsp;&lt;/font&gt;" vertex="1">
           <mxGeometry height="60" width="310" x="10" y="223" as="geometry" />
         </mxCell>
         <mxCell id="-oPs62725rQyMZqKjYLc-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=17;align=left;fillColor=#FFFF00;fontColor=#333333;strokeColor=#666666;spacingLeft=2;" value="Allongement du recours de 12 à 14 semaines pour l&#39;IVG (2022)" vertex="1">
@@ -49,7 +49,7 @@
         <mxCell id="TOaGjU8eYiRiUSK0r_VW-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;align=center;verticalAlign=middle;rounded=0;fontColor=#FFFF00;fontSize=35;fontStyle=1;fontFamily=Helvetica;" value="DROIT DES FEMMES" vertex="1">
           <mxGeometry height="47" width="409" as="geometry" />
         </mxCell>
-        <mxCell id="TOaGjU8eYiRiUSK0r_VW-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;align=center;verticalAlign=middle;rounded=0;fontColor=#FFFF66;fontSize=29;fontStyle=1;fontFamily=Helvetica;labelPosition=center;verticalLabelPosition=middle;" value="&lt;span style=&quot;font-size: 16px;&quot;&gt;les poltiques en faveur des femmes sont menacées&lt;/span&gt;" vertex="1">
+        <mxCell id="TOaGjU8eYiRiUSK0r_VW-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;align=center;verticalAlign=middle;rounded=0;fontColor=#FFFF66;fontSize=29;fontStyle=1;fontFamily=Helvetica;labelPosition=center;verticalLabelPosition=middle;" value="&lt;span style=&quot;font-size: 16px;&quot;&gt;les politiques en faveur des femmes sont menacées&lt;/span&gt;" vertex="1">
           <mxGeometry height="30" width="409" y="36" as="geometry" />
         </mxCell>
       </root>

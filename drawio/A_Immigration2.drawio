@@ -1,14 +1,14 @@
-<mxfile host="Electron">
+<mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="J5p6Mt3v1SuXNy9PViS8">
-    <mxGraphModel dx="1094" dy="842" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
+    <mxGraphModel dx="892" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="pnTIe0feLh82Tz_ozwUF-56" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=19;fillColor=#FFFF00;" value="&lt;b&gt;Paris 1900&lt;/b&gt;&lt;br&gt;2 à 3 homicides pour 100 000 habitants&lt;br&gt;avec quasi aucune immigration africaine" vertex="1">
-          <mxGeometry height="100" width="350" x="29.5" y="110" as="geometry" />
+        <mxCell id="pnTIe0feLh82Tz_ozwUF-56" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=19;fillColor=#FFFF00;" value="&lt;b&gt;Paris 1900&lt;/b&gt;&lt;br&gt;2 à 3 homicides pour 100 000 habitants&lt;br&gt;avec quasi aucune immigration africaine, (immigration essentiellement européenne à cette époque)" vertex="1">
+          <mxGeometry height="125" width="350" x="29.5" y="110" as="geometry" />
         </mxCell>
         <mxCell id="pnTIe0feLh82Tz_ozwUF-57" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=19;fillColor=#FFFF00;" value="&lt;b&gt;Paris 2000&lt;/b&gt;&lt;br&gt;1 à 2 homicides pour 100 000 habitants&lt;br&gt;(moins de violence et plus d&#39;immigration)" vertex="1">
-          <mxGeometry height="100" width="350" x="29.5" y="235" as="geometry" />
+          <mxGeometry height="100" width="350" x="32" y="270" as="geometry" />
         </mxCell>
         <mxCell id="pnTIe0feLh82Tz_ozwUF-58" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontColor=#FFFF00;fillColor=#000000;gradientColor=none;roundedPerimeter=1;arcSize=46;fontSize=20;rotation=-10;" value="&lt;b style=&quot;font-size: 24px;&quot;&gt;Ce n&#39;est pas l&#39;immigration&lt;br&gt;qui cause l&#39;insécurité,&lt;br&gt;ce sont les inégalités.&lt;/b&gt;" vertex="1">
           <mxGeometry height="125" width="356.83" x="20" y="410" as="geometry" />
