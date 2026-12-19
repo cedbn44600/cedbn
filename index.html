@@ -8,7 +8,7 @@
 <style>
   :root{
     --bg:#f4f6f8; --card:#fff; --ink:#1f2933; --muted:#6b7280; --line:#dde3e8;
-    --accent:#2f7d4f; --accent2:#1d5c39; --warn:#b45309; --marge:3mm;
+    --accent:#2f7d4f; --accent2:#1d5c39; --warn:#b45309; --marge:5mm;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
@@ -23,7 +23,6 @@
   header button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;
     padding:6px 10px;border-radius:6px;font-size:.85rem;cursor:pointer}
   header button:hover{background:rgba(255,255,255,.32)}
-  header button:disabled{opacity:.65;cursor:wait}
   header button.plein{background:#fff;color:var(--accent2);border-color:#fff;font-weight:700}
   main{padding:10px;max-width:1400px;margin:0 auto}
   h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:12px 2px 6px}
@@ -71,7 +70,7 @@
 
   .case{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
         padding:var(--marge);
-        border:.3mm dashed #94a3b8;
+        border:.3mm dashed #94a3b8;   /* traits pointillés pour plier / découper */
         cursor:pointer;background:#fff;
         transition:background .12s;}
   .case:hover{background:#f7fafc}
@@ -167,7 +166,7 @@
     }
     #page1{page-break-after:always;break-after:page}
     #page2{page-break-before:always;break-before:page}
-    .case{border:.3mm dashed #64748b}
+    .case{border:.3mm dashed #64748b}  /* garde les pointillés à l'impression */
     .case.vide{background:#fff}
     .case.vide::after,.case .num,.case .retirer,.case .remplacer,.case .tourner{display:none !important}
     .badge-page{display:none !important}
@@ -189,7 +188,7 @@
   <div class="actus">
     <button id="btn-actualiser" title="Forcer le rechargement des fiches (contourne le cache)">↻ Actualiser</button>
     <button id="btn-format">Format: 8/page</button>
-    <button id="btn-marge" title="Marge autour de chaque fiche (écran et impression)">Marge: 3 mm</button>
+    <button id="btn-marge" title="Marge autour de chaque fiche (écran et impression)">Marge: 5 mm</button>
     <button id="btn-vider">Vider la planche</button>
     <button id="btn-lien">Lien de la sélection</button>
     <button id="btn-nb" title="Aperçu en niveaux de gris (comme une imprimante noir et blanc)">N&amp;B</button>
@@ -241,21 +240,17 @@
 
   const PAR_PAGE = 8;
   const NB_PAGES  = 2;
-  const PRINT_DPI = 300;        // 300 DPI = qualité imprimerie sans perte visible
-  const JPEG_QUALITY = 0.88;    // compression douce pour les images sans transparence
-
   let NB_CASES = PAR_PAGE * NB_PAGES;
   let FICHES = [];
   const SVG_CACHE = new Map();
   const XML_CACHE = new Map();
-  const IMG_OPTI_CACHE = new Map();
   let CHOIX = new Array(NB_CASES).fill(null);   // {slug} ou null
   let caseCourante = null;
   const ROT = new Array(NB_CASES).fill(false);
 
   const $ = (s) => document.querySelector(s);
   const notif = (m) => { const n=$('#notif'); n.textContent=m; n.className='on'; clearTimeout(n._t);
-                         n._t=setTimeout(()=>n.className='',3400); };
+                         n._t=setTimeout(()=>n.className='',2600); };
   const esc = (s)=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
   // ─────────── actualiser ───────────
@@ -263,6 +258,7 @@
     const u = new URL(location.href);
     u.searchParams.set('maj', Date.now());
     const sel = CHOIX.map(c => c ? (ROT[CHOIX.indexOf(c)] ? c.slug + '.r' : c.slug) : '');
+    // compacte les blancs de fin pour éviter des virgules inutiles
     while (sel.length && sel[sel.length-1] === '') sel.pop();
     if (sel.length) u.searchParams.set('f', sel.join(',')); else u.searchParams.delete('f');
     location.replace(u.href);
@@ -291,7 +287,7 @@
   };
 
   // ─────────── marges ───────────
-  const MARGES = [3, 4 ,5 , 6, 0];
+  const MARGES = [5, 8, 10, 0, 3];
   let idxMarge = 0;
   $('#btn-marge').onclick = () => {
     idxMarge = (idxMarge + 1) % MARGES.length;
@@ -404,127 +400,6 @@
     } finally {
       hote.remove();
     }
-  }
-
-  // ─────────── optimisation PDF (300 DPI + nettoyage SVG) ───────────
-  function nettoyerSvgPourImpression(svg) {
-    svg.removeAttribute('content'); // supprime le XML draw.io embarqué s'il existe
-    const walker = document.createTreeWalker(svg, NodeFilter.SHOW_COMMENT);
-    const commentaires = [];
-    while (walker.nextNode()) commentaires.push(walker.currentNode);
-    commentaires.forEach(c => c.remove());
-    svg.querySelectorAll('[pointer-events]').forEach(el => el.removeAttribute('pointer-events'));
-  }
-
-  function chargerImage(src) {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      if (!src.startsWith('data:')) img.crossOrigin = 'anonymous';
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = src;
-    });
-  }
-
-  async function optimiserImage(src, targetMaxPx) {
-    if (!src || /^data:image\/svg\+xml/i.test(src) || /\.svg(\?|$)/i.test(src)) return src;
-    const cle = `${targetMaxPx}|${src}`;
-    if (IMG_OPTI_CACHE.has(cle)) return IMG_OPTI_CACHE.get(cle);
-
-    try {
-      const img = await chargerImage(src);
-      const natW = img.naturalWidth || img.width;
-      const natH = img.naturalHeight || img.height;
-      if (!natW || !natH) return src;
-
-      const maxNat = Math.max(natW, natH);
-      const echelle = (targetMaxPx > 0 && maxNat > targetMaxPx) ? (targetMaxPx / maxNat) : 1;
-      const w = Math.max(1, Math.round(natW * echelle));
-      const h = Math.max(1, Math.round(natH * echelle));
-
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, w, h);
-
-      // Détecte si l'image possède réellement de la transparence
-      const pixels = ctx.getImageData(0, 0, w, h).data;
-      let aTransparence = false;
-      for (let i = 3; i < pixels.length; i += 4) {
-        if (pixels[i] < 250) { aTransparence = true; break; }
-      }
-
-      let resultat;
-      if (aTransparence) {
-        resultat = canvas.toDataURL('image/png');
-      } else {
-        // Fond blanc de sécurité avant export JPEG
-        const cJpg = document.createElement('canvas');
-        cJpg.width = w; cJpg.height = h;
-        const ctxJ = cJpg.getContext('2d');
-        ctxJ.fillStyle = '#ffffff';
-        ctxJ.fillRect(0, 0, w, h);
-        ctxJ.drawImage(canvas, 0, 0);
-        resultat = cJpg.toDataURL('image/jpeg', JPEG_QUALITY);
-      }
-
-      // Ne remplace que si le fichier est réellement plus léger
-      const finalSrc = (src.startsWith('data:') && resultat.length >= src.length) ? src : resultat;
-      IMG_OPTI_CACHE.set(cle, finalSrc);
-      return finalSrc;
-    } catch (e) {
-      // Image externe bloquée par CORS ou format non supporté : on garde l'originale
-      return src;
-    }
-  }
-
-  async function optimiserPlanchePourImpression() {
-    const page1 = $('#page1');
-    const pxPerMm = page1 ? (page1.getBoundingClientRect().width / 297) : 0;
-    const fallbackMaxPx = Math.ceil(((NB_CASES <= 8 ? 148.5 : 105) / 25.4) * PRINT_DPI);
-    const svgs = [...document.querySelectorAll('#page1 .case svg, #page2 .case svg')];
-    let avant = 0, apres = 0;
-
-    for (const svg of svgs) {
-      nettoyerSvgPourImpression(svg);
-      const mediaEls = [...svg.querySelectorAll('image, img')];
-      for (const el of mediaEls) {
-        const estImgHtml = el.tagName.toLowerCase() === 'img';
-        const src = estImgHtml
-          ? el.getAttribute('src')
-          : (el.getAttribute('href') || el.getAttributeNS('http://www.w3.org/1999/xlink', 'href'));
-        if (!src || /^data:image\/svg\+xml/i.test(src)) continue;
-
-        const r = el.getBoundingClientRect();
-        let targetMaxPx = fallbackMaxPx;
-        if (pxPerMm > 0 && (r.width > 0 || r.height > 0)) {
-          const maxMm = Math.max(r.width, r.height) / pxPerMm;
-          targetMaxPx = Math.max(64, Math.ceil((maxMm / 25.4) * PRINT_DPI));
-        }
-
-        if (el.dataset.optiTarget === String(targetMaxPx)) continue;
-
-        const opti = await optimiserImage(src, targetMaxPx);
-        if (src.startsWith('data:')) {
-          avant += src.length;
-          apres += opti.length;
-        }
-        if (opti !== src) {
-          if (estImgHtml) {
-            el.setAttribute('src', opti);
-          } else {
-            el.setAttribute('href', opti);
-            el.removeAttributeNS('http://www.w3.org/1999/xlink', 'href');
-            el.removeAttribute('xlink:href');
-          }
-        }
-        el.dataset.optiTarget = String(targetMaxPx);
-      }
-    }
-    return { avant, apres };
   }
 
   // ─────────── galerie ───────────
@@ -660,6 +535,8 @@
   }
 
   // ─────────── URL ───────────
+  // Format : ?f=slug1,slug2.r,,slug3.r  (positions vides = virgules consécutives)
+  // suffixe ".r" = fiche tournée de 180°
   function majUrl() {
     const parts = [];
     let lastNonVide = -1;
@@ -668,6 +545,7 @@
       if (c) { parts.push(c.slug + (ROT[i] ? '.r' : '')); lastNonVide = i; }
       else parts.push('');
     }
+    // ne garde que jusqu'au dernier non-vide
     const sel = parts.slice(0, lastNonVide + 1);
     const u = new URL(location.href);
     if (sel.length) u.searchParams.set('f', sel.join(',')); else u.searchParams.delete('f');
@@ -677,6 +555,7 @@
   function lireUrl() {
     const p = new URL(location.href).searchParams.get('f');
     if (!p) return;
+    // split en conservant les positions vides (jusqu'à NB_CASES max)
     const tokens = p.split(',');
     tokens.slice(0, NB_CASES).forEach((tok, i) => {
       let t = (tok || '').trim();
@@ -742,6 +621,7 @@
       grand.innerHTML = '';
       grand.appendChild(svg);
 
+      // les trois actions de la fiche : éditeur, fichier source, image
       const urlFiche = new URL(`drawio/${encodeURIComponent(slug)}.drawio`, location.href).href;
       const urlPng = new URL(`png/${encodeURIComponent(slug)}.png`, location.href).href;
       const aEdit = $('#mod-edit'), aSrc = $('#mod-drawio'), aPng = $('#mod-png');
@@ -753,6 +633,7 @@
       if (aSrc) { aSrc.href = urlFiche; aSrc.download = slug + '.drawio'; }
       if (aPng) {
         aPng.href = urlPng; aPng.download = slug + '.png';
+        // le PNG n'existe que si convertir_png.py a tourné : on le vérifie sans bloquer l'affichage
         aPng.setAttribute('aria-disabled', 'true');
         aPng.title = 'vérification…';
         fetch(urlPng, {method: 'HEAD'}).then(r => {
@@ -818,6 +699,7 @@
   $('#modale-fermer').onclick = fermerModale;
   $('#modale').addEventListener('click', (e) => { if (e.target.id === 'modale') fermerModale(); });
 
+
   $('#mod-prev').onclick = () => allerFiche(-1);
   $('#mod-next').onclick = () => allerFiche(1);
   document.addEventListener('keydown', (e) => {
@@ -830,31 +712,13 @@
     document.body.classList.toggle('nb');
     const actif = document.body.classList.contains('nb');
     $('#btn-nb').textContent = actif ? 'N&B ✓' : 'N&B';
-    notif(actif ? 'Aperçu N&B (pour un PDF léger, choisissez N&B dans le menu d\'impression)' : 'Aperçu couleurs');
+    notif(actif ? 'Aperçu niveaux de gris (aussi à l\'impression)' : 'Aperçu couleurs');
   };
 
-  $('#btn-imprimer').onclick = async () => {
+  $('#btn-imprimer').onclick = () => {
     if (!CHOIX.some(Boolean)) { notif('La planche est vide.'); return; }
-    const btn = $('#btn-imprimer');
-    const txtOrig = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = '⏳ Optimisation…';
-    try {
-      const { avant, apres } = await optimiserPlanchePourImpression();
-      if (avant > 0 && apres < avant) {
-        const pct = Math.round((1 - apres / avant) * 100);
-        const mo = (n) => (n * 0.75 / 1048576).toFixed(1).replace('.', ',');
-        notif(`Images optimisées (300 DPI) : ${mo(avant)} Mo → ${mo(apres)} Mo (-${pct} %)`);
-      }
-    } catch (e) {
-      console.warn('Optimisation ignorée :', e);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = txtOrig;
-    }
     window.print();
   };
-
   $('#btn-vider').onclick = () => {
     CHOIX.fill(null); ROT.fill(false); caseCourante = null;
     dessinerPlanche(); majEtatGalerie(); majUrl();
